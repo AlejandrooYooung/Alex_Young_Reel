@@ -22,20 +22,19 @@ function Backdrop() {
 
 type Lang = 'en' | 'zh'
 
-const COPY = {
-  en: {
-    title: 'About Sen',
-    paragraphs: [
-      "I'm Sen — a creative technologist living where code meets art. I spend my days around coding, creativity, playful interaction & design, and CG work. I love studying and combining skills across different fields — to create, and to explore more possibilities.",
-    ],
-  },
-  zh: {
-    title: 'About Sen',
-    paragraphs: [
-      '我是 Sen——一个游走在代码与艺术之间的创意技术人。我常年和 Coding、创意、有趣的交互 & 设计、CG 创作等打交道，喜欢研究并组合不同领域的技能，来创造并探索更多可能性。',
-    ],
-  },
+// ✏️ Textos de la portada
+const NOMBRE = 'Alex Young'
+const PUESTO = 'Postproducción · Motion Graphics · IA'
+const CIUDAD = 'Monterrey, N.L.'
+
+const COPY_ES = {
+  title: '¡Hola! Qué bueno tenerte por aquí.',
+  paragraphs: [
+    'En esta página vas a encontrar ejemplos de mis proyectos a través de los años.',
+    'Otro día, otro render. Saludos.',
+  ],
 }
+const COPY = { en: COPY_ES, zh: COPY_ES }
 
 function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number> }) {
   const { title, paragraphs } = COPY[lang]
@@ -74,7 +73,7 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
         </div>
       </motion.div>
       <motion.div className="scroll-cue" style={{ opacity: cueOpacity }} aria-hidden="true">
-        <span className="scroll-cue-label">{lang === 'en' ? 'SCROLL' : '向下滚动'}</span>
+        <span className="scroll-cue-label">Desliza</span>
         <span className="scroll-cue-track">
           <span className="scroll-cue-dot" />
         </span>
@@ -170,12 +169,12 @@ export default function App() {
         <span className="hero-mark bl">+</span>
         <span className="hero-mark br">+</span>
         <div className="hero-meta hm-tl">
-          <span className="hm-name">Sen Zheng 郑越升</span>
-          <span>Creative Technologist</span>
+          <span className="hm-name">{NOMBRE}</span>
+          <span>{PUESTO}</span>
         </div>
-        <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">Code · Art · Play</div>
-        <div className="hero-meta hm-right">Based in Shenzhen</div>
+        <div className="hero-meta hm-tr">Portafolio — 2026</div>
+        <div className="hero-meta hm-bl">Edición · Motion · Postproducción</div>
+        <div className="hero-meta hm-right">{CIUDAD}</div>
       </motion.div>
 
       {/* 全屏胶片噪点蒙层（multiply 混合） */}
