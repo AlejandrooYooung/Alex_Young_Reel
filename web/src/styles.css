@@ -1559,3 +1559,7 @@ canvas {
   pointer-events: none;
   background: rgba(8, 11, 18, 0.55);
 }
+/* about-body-light: el párrafo chico cae sobre la playera oscura, va en gris claro */
+.hero .about-body {
+  color: rgba(225, 225, 225, 0.92);
+}
