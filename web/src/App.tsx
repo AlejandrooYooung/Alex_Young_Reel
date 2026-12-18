@@ -107,6 +107,10 @@ export default function App() {
   const fogBlur = useTransform(worksProgress, [0, 1], ['blur(0px)', 'blur(10px)'])
   // 滚动渐暗：离开首屏后压暗 3D 场景，保证履历文字可读
   const scrimOpacity = useTransform(scrollY, [0, 520], [0, 0.4])
+  // Trayectoria: oscurece el fondo solo mientras se ve esa sección
+  const resumeRef = useRef(null)
+  const { scrollYProgress: resumeProgress } = useScroll({ target: resumeRef, offset: ['start end', 'end start'] })
+  const resumeDim = useTransform(resumeProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0])
   // 首屏滚动提示随之淡出
   const cueOpacity = useTransform(scrollY, [0, 160], [1, 0])
   // 首屏底部渐变底色：开始滑动后淡出
@@ -140,6 +144,7 @@ export default function App() {
 
       {/* 滚动渐暗蒙层 */}
       <motion.div className="scrim" style={{ opacity: scrimOpacity }} aria-hidden="true" />
+      <motion.div className="scrim-resume" style={{ opacity: resumeDim }} aria-hidden="true" />
 
       {/* 作品区固定蒙层：仅压暗（减半），模糊先注释掉 */}
       <motion.div
@@ -183,7 +188,9 @@ export default function App() {
       {/* 可滚动内容 */}
       <main className="content">
         <Hero lang={lang} cueOpacity={cueOpacity} />
-        <Resume lang={lang} />
+        <div ref={resumeRef}>
+          <Resume lang={lang} />
+        </div>
         <Works lang={lang} innerRef={worksRef} />
       </main>
     </>
