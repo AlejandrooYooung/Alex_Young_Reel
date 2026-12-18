@@ -1,8 +1,8 @@
 :root {
-  --ink: #f4f1ea;
-  --muted: rgba(244, 241, 234, 0.6);
+  --ink: #b8b8b8;
+  --muted: rgba(184, 184, 184, 0.6);
   --panel: rgba(12, 16, 24, 0.72);
-  --line: rgba(244, 241, 234, 0.14);
+  --line: rgba(184, 184, 184, 0.14);
   font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
@@ -134,7 +134,7 @@ canvas {
   width: 1px;
   height: 44px;
   overflow: hidden;
-  background: linear-gradient(rgba(244, 241, 234, 0.28), rgba(244, 241, 234, 0.04));
+  background: linear-gradient(rgba(184, 184, 184, 0.28), rgba(184, 184, 184, 0.04));
 }
 
 .scroll-cue-dot {
@@ -191,7 +191,7 @@ canvas {
 .hero-frame {
   position: absolute;
   inset: var(--m);
-  border: 1px solid rgba(244, 241, 234, 0.1);
+  border: 1px solid rgba(184, 184, 184, 0.1);
 }
 
 /* 四角定位标 “+” */
@@ -199,7 +199,7 @@ canvas {
   position: absolute;
   font-size: 13px;
   line-height: 1;
-  color: rgba(244, 241, 234, 0.32);
+  color: rgba(184, 184, 184, 0.32);
 }
 .hero-mark.tl {
   top: var(--m);
@@ -229,13 +229,13 @@ canvas {
   letter-spacing: 0.26em;
   text-transform: uppercase;
   line-height: 1.6;
-  color: rgba(244, 241, 234, 0.46);
+  color: rgba(184, 184, 184, 0.46);
 }
 .hero-meta .hm-name {
   display: block;
   text-transform: none;
   letter-spacing: 0.12em;
-  color: rgba(244, 241, 234, 0.7);
+  color: rgba(184, 184, 184, 0.7);
 }
 .hm-tl {
   top: calc(var(--m) + 16px);
@@ -277,7 +277,7 @@ canvas {
 }
 
 .about-title {
-  font-family: 'Mansalva', cursive;
+  font-family: 'Londrina Solid', 'Mansalva', cursive;
   font-weight: 400;
   font-size: clamp(30px, 7.2vw, 80px);
   line-height: 1;
@@ -289,7 +289,7 @@ canvas {
 .about-body {
   margin: 0.5em auto 0;
   max-width: min(660px, 88vw);
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', serif;
+  font-family: 'Londrina Solid', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', serif;
   font-weight: 500;
   font-size: clamp(8px, 1.05vw, 16px);
   line-height: 1.2;
@@ -301,7 +301,7 @@ canvas {
   pointer-events: auto;
   color: inherit;
   text-decoration: none;
-  border-bottom: 1px solid rgba(244, 241, 234, 0.45);
+  border-bottom: 1px solid rgba(184, 184, 184, 0.45);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -343,7 +343,7 @@ canvas {
 .lang-toggle:hover {
   color: var(--ink);
   background: rgba(20, 26, 38, 0.92);
-  border-color: rgba(244, 241, 234, 0.3);
+  border-color: rgba(184, 184, 184, 0.3);
 }
 
 /* ---------- 履历时间轴 ---------- */
@@ -357,7 +357,7 @@ canvas {
   width: min(480px, 90vw);
   margin: 0 6vw 0 auto;
   text-align: left;
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Londrina Solid', 'Chiron GoRound TC', 'PingFang SC', serif;
   font-weight: 600;
   font-size: clamp(28px, 5vw, 56px);
   letter-spacing: 0.02em;
@@ -379,7 +379,7 @@ canvas {
   top: 8px;
   bottom: 8px;
   width: 1px;
-  background: linear-gradient(rgba(244, 241, 234, 0.28), rgba(244, 241, 234, 0.04));
+  background: linear-gradient(rgba(184, 184, 184, 0.28), rgba(184, 184, 184, 0.04));
 }
 
 .tl-entry {
@@ -410,7 +410,7 @@ canvas {
   font-family: 'Helvetica Neue', system-ui, sans-serif;
   font-size: 13px;
   letter-spacing: 0.18em;
-  color: rgba(244, 241, 234, 0.72);
+  color: rgba(184, 184, 184, 0.72);
   margin-bottom: 0.6em;
 }
 
@@ -449,7 +449,7 @@ canvas {
 .tl-role {
   margin-top: 0.35em;
   font-size: 15px;
-  color: rgba(244, 241, 234, 0.8);
+  color: rgba(184, 184, 184, 0.8);
 }
 
 .tl-points {
@@ -465,7 +465,7 @@ canvas {
   padding-left: 1.1em;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(244, 241, 234, 0.95);
+  color: rgba(184, 184, 184, 0.95);
 }
 
 .tl-points li::before {
@@ -527,9 +527,9 @@ canvas {
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: rgba(244, 241, 234, 0.92);
+  color: rgba(184, 184, 184, 0.92);
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(244, 241, 234, 0.32);
+  border: 1px solid rgba(184, 184, 184, 0.32);
   border-radius: 50%;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
@@ -541,8 +541,8 @@ canvas {
 
 .tl-logo:hover {
   color: var(--ink);
-  border-color: rgba(244, 241, 234, 0.4);
-  background: rgba(244, 241, 234, 0.06);
+  border-color: rgba(184, 184, 184, 0.4);
+  background: rgba(184, 184, 184, 0.06);
   transform: translateY(-2px);
 }
 
@@ -917,11 +917,11 @@ canvas {
   background: radial-gradient(120% 120% at 30% 25%, rgba(48, 55, 60, 0.5), rgba(29, 33, 36, 0.98));
 }
 .wk-card-cover-no {
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Londrina Solid', 'Chiron GoRound TC', 'PingFang SC', serif;
   font-size: clamp(40px, 7vw, 88px);
   font-weight: 600;
   line-height: 1;
-  color: rgba(244, 241, 234, 0.16);
+  color: rgba(184, 184, 184, 0.16);
 }
 
 .wk-card-head {
@@ -932,7 +932,7 @@ canvas {
   font-family: 'Helvetica Neue', system-ui, sans-serif;
   font-size: clamp(11px, 1.2vw, 13px);
   letter-spacing: 0.3em;
-  color: rgba(244, 241, 234, 0.4);
+  color: rgba(184, 184, 184, 0.4);
   font-variant-numeric: tabular-nums;
   margin-bottom: 1.1em;
 }
@@ -964,7 +964,7 @@ canvas {
   top: clamp(16px, 4vh, 40px);
   left: clamp(24px, 6vw, 80px);
   z-index: 2;
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Londrina Solid', 'Chiron GoRound TC', 'PingFang SC', serif;
   font-weight: 600;
   font-size: clamp(22px, 3vw, 38px);
   letter-spacing: 0.02em;
@@ -981,7 +981,7 @@ canvas {
   width: min(280px, 40vw);
   height: 2px;
   border-radius: 2px;
-  background: rgba(244, 241, 234, 0.18);
+  background: rgba(184, 184, 184, 0.18);
   overflow: hidden;
   z-index: 2;
   pointer-events: none;
@@ -1013,7 +1013,7 @@ canvas {
 }
 
 .wk-line {
-  border-bottom: 1px solid rgba(244, 241, 234, 0.09);
+  border-bottom: 1px solid rgba(184, 184, 184, 0.09);
 }
 .wk-line:last-child {
   border-bottom: none;
@@ -1046,7 +1046,7 @@ canvas {
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0.01em;
-  color: rgba(244, 241, 234, 0.9);
+  color: rgba(184, 184, 184, 0.9);
   transition: color 0.2s ease;
 }
 .wk-line-btn:hover .wk-line-name,
@@ -1075,13 +1075,13 @@ canvas {
 .wk-line-tag {
   font-size: clamp(10px, 1vw, 12px);
   letter-spacing: 0.03em;
-  color: rgba(244, 241, 234, 0.5);
+  color: rgba(184, 184, 184, 0.5);
   white-space: nowrap;
 }
 .wk-line-tag::before {
   content: '·';
   margin-right: 0.6em;
-  color: rgba(244, 241, 234, 0.3);
+  color: rgba(184, 184, 184, 0.3);
 }
 
 /* 分组（其他板块）：小标题 + 同款清单 */
@@ -1120,7 +1120,7 @@ canvas {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-size: 11px;
-  color: rgba(244, 241, 234, 0.4);
+  color: rgba(184, 184, 184, 0.4);
 }
 .wk-foot-val.accent {
   color: #ffd9b3;
@@ -1155,7 +1155,7 @@ canvas {
   box-shadow: 0 50px 140px rgba(0, 0, 0, 0.6);
   /* 弱化滚动条（Firefox） */
   scrollbar-width: thin;
-  scrollbar-color: rgba(244, 241, 234, 0.16) transparent;
+  scrollbar-color: rgba(184, 184, 184, 0.16) transparent;
 }
 /* 弱化滚动条（WebKit）：细、透明轨道、半透明圆角滑块，hover 略显 */
 .wk-detail::-webkit-scrollbar {
@@ -1165,13 +1165,13 @@ canvas {
   background: transparent;
 }
 .wk-detail::-webkit-scrollbar-thumb {
-  background: rgba(244, 241, 234, 0.14);
+  background: rgba(184, 184, 184, 0.14);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 .wk-detail::-webkit-scrollbar-thumb:hover {
-  background: rgba(244, 241, 234, 0.28);
+  background: rgba(184, 184, 184, 0.28);
   background-clip: padding-box;
 }
 
@@ -1194,7 +1194,7 @@ canvas {
 }
 .wk-detail-close:hover {
   background: rgba(20, 26, 38, 0.8);
-  border-color: rgba(244, 241, 234, 0.3);
+  border-color: rgba(184, 184, 184, 0.3);
   transform: rotate(90deg);
 }
 
@@ -1217,12 +1217,12 @@ canvas {
   background: radial-gradient(120% 120% at 30% 20%, rgba(48, 55, 60, 0.5), rgba(29, 33, 36, 0.98));
 }
 .wk-detail-ph-text {
-  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-family: 'Londrina Solid', 'Chiron GoRound TC', 'PingFang SC', serif;
   font-size: clamp(28px, 5vw, 72px);
   font-weight: 600;
   line-height: 1.1;
   text-align: center;
-  color: rgba(244, 241, 234, 0.16);
+  color: rgba(184, 184, 184, 0.16);
   letter-spacing: 0.02em;
 }
 
@@ -1261,21 +1261,21 @@ canvas {
   line-height: 1;
   padding: 6px 12px;
   border-radius: 999px;
-  color: rgba(244, 241, 234, 0.78);
-  background: rgba(244, 241, 234, 0.05);
+  color: rgba(184, 184, 184, 0.78);
+  background: rgba(184, 184, 184, 0.05);
   border: 1px solid var(--line);
 }
 .wk-detail-desc {
   font-size: clamp(14px, 1.4vw, 16px);
   line-height: 1.8;
-  color: rgba(244, 241, 234, 0.8);
+  color: rgba(184, 184, 184, 0.8);
 }
 
 /* markdown 正文排版 */
 .wk-md {
   font-size: clamp(14px, 1.4vw, 16px);
   line-height: 1.8;
-  color: rgba(244, 241, 234, 0.82);
+  color: rgba(184, 184, 184, 0.82);
 }
 .wk-md > :first-child {
   margin-top: 0;
@@ -1371,20 +1371,20 @@ canvas {
   border: 1px dashed var(--line);
   background: repeating-linear-gradient(
     45deg,
-    rgba(244, 241, 234, 0.03),
-    rgba(244, 241, 234, 0.03) 10px,
-    rgba(244, 241, 234, 0.05) 10px,
-    rgba(244, 241, 234, 0.05) 20px
+    rgba(184, 184, 184, 0.03),
+    rgba(184, 184, 184, 0.03) 10px,
+    rgba(184, 184, 184, 0.05) 10px,
+    rgba(184, 184, 184, 0.05) 20px
   );
 }
 .wk-detail-ph-img-label {
   font-size: clamp(12px, 1.2vw, 14px);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(244, 241, 234, 0.32);
+  color: rgba(184, 184, 184, 0.32);
 }
 .wk-detail-link.is-ph {
-  color: rgba(244, 241, 234, 0.4);
+  color: rgba(184, 184, 184, 0.4);
   border-color: var(--line);
   border-style: dashed;
   cursor: default;
@@ -1426,7 +1426,7 @@ canvas {
 
 .lr-track {
   fill: none;
-  stroke: rgba(244, 241, 234, 0.12);
+  stroke: rgba(184, 184, 184, 0.12);
   stroke-width: 3;
 }
 
