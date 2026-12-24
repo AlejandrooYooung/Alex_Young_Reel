@@ -1576,8 +1576,9 @@ canvas {
 }
 /* titulo-outline: título de portada solo con contorno */
 .hero .about-title {
-  color: transparent;
-  -webkit-text-stroke: 2.5px #3a3a3a;
+  color: #ffffff;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 /* Portada: letra más gruesa en "Edición · Motion · Postproducción" y en el párrafo */
 .hero-meta.hm-bl {
