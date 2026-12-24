@@ -74,6 +74,9 @@ const STICKER_PR = 'data:image/webp;base64,UklGRrgIAABXRUJQVlA4WAoAAAAQAAAA3wAA3
 const STICKER_SWAPS: [string, number[]][] = [
   [STICKER_PR, [2, 722, 1266, 452]],
 ]
+// TV Azteca más chico (escala sobre su mismo centro)
+const AZTECA = [8, 1193, 513, 375]
+const AZTECA_SCALE = 0.7
 function swapLogoStickers(root: any) {
   let mat: any = null
   root.traverse((o: any) => {
@@ -96,6 +99,12 @@ function swapLogoStickers(root: any) {
     canvas.height = H
     const ctx = canvas.getContext('2d')!
     ctx.drawImage(src, 0, 0)
+    {
+      const [x, y, w, h] = AZTECA.map((v) => v * k)
+      const f = AZTECA_SCALE
+      ctx.clearRect(x - 4 * k, y - 4 * k, w + 8 * k, h + 8 * k)
+      ctx.drawImage(src, x, y, w, h, x + (w * (1 - f)) / 2, y + (h * (1 - f)) / 2, w * f, h * f)
+    }
     STICKER_SWAPS.forEach(([, r], i) => {
       const [x, y, w, h] = r.map((v) => v * k)
       ctx.clearRect(x - 4 * k, y - 4 * k, w + 8 * k, h + 8 * k)
@@ -117,7 +126,7 @@ const STICKER_CLAP = 'data:image/webp;base64,UklGRqgdAABXRUJQVlA4WAoAAAAQAAAAvwA
 // Stickers proyectados sobre la cara (lado de TV Azteca): [imagen, x, y, tamaño, giro]
 const FACE_DECALS: [string, number, number, number, number][] = [
   ['clap', 0.165, 0.305, 0.1, -0.12],
-  ['ae', 0.238, 0.322, 0.05, 0.15],
+  ['ae', 0.214, 0.322, 0.046, 0.25],
 ]
 function addFaceDecals(root: any) {
   root.updateMatrixWorld(true)
