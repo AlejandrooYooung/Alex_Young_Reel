@@ -57,12 +57,12 @@ function applySkinTone(material: any) {
 // Argolla de oro en la oreja izquierda (del personaje), pegada al nodo "man" del glb
 function makeEarring() {
   const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(0.022, 0.0042, 16, 48),
+    new THREE.TorusGeometry(0.018, 0.0038, 16, 48),
     new THREE.MeshStandardMaterial({ color: '#e0b24a', metalness: 1, roughness: 0.22 })
   )
   ring.name = 'arete-oro'
-  ring.position.set(0.305, 0.262, 0.005)
-  ring.rotation.set(0, Math.PI / 2, 0.15)
+  ring.position.set(0.302, 0.268, -0.02)
+  ring.rotation.set(0, Math.PI / 2, 0.1)
   ring.castShadow = true
   return ring
 }
