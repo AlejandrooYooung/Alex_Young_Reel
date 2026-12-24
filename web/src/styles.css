@@ -1546,19 +1546,20 @@ canvas {
 .hero,
 .hero-chrome {
   --ink: #3a3a3a;
-  --muted: rgba(58, 58, 58, 0.75);
+  --muted: rgba(255, 255, 255, 0.85);
 }
 .hero-mark {
-  color: rgba(58, 58, 58, 0.45);
+  color: rgba(255, 255, 255, 0.7);
 }
 .hero-meta {
-  color: rgba(58, 58, 58, 0.65);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 .hero-meta .hm-name {
-  color: rgba(58, 58, 58, 0.9);
+  color: #ffffff;
 }
 .scroll-cue-track {
-  background: linear-gradient(rgba(58, 58, 58, 0.4), rgba(58, 58, 58, 0.06));
+  background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.08));
 }
 /* Trayectoria: capa oscura sobre el 3D (la opacidad la controla framer) */
 .scrim-resume {
@@ -1570,7 +1571,8 @@ canvas {
 }
 /* about-body-light: el párrafo chico cae sobre la playera oscura, va en gris claro */
 .hero .about-body {
-  color: rgba(225, 225, 225, 0.92);
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 /* titulo-outline: título de portada solo con contorno */
 .hero .about-title {
@@ -1580,7 +1582,7 @@ canvas {
 /* Portada: letra más gruesa en "Edición · Motion · Postproducción" y en el párrafo */
 .hero-meta.hm-bl {
   font-weight: 700;
-  color: rgba(58, 58, 58, 0.85);
+  color: #ffffff;
 }
 .hero .about-body {
   font-weight: 900;
