@@ -67,6 +67,52 @@ function makeEarring() {
   return ring
 }
 
+// Stickers de la cara: reemplaza AutoZone por Photoshop e iconn por Premiere (pinta sobre el atlas "logos")
+const STICKER_PS = 'data:image/webp;base64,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'
+const STICKER_PR = 'data:image/webp;base64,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'
+// [x, y, ancho, alto] de cada sticker dentro del atlas de 2048 px
+const STICKER_SWAPS: [string, number[]][] = [
+  [STICKER_PS, [207, 353, 631, 351]],
+  [STICKER_PR, [2, 722, 1266, 452]],
+]
+function swapLogoStickers(root: any) {
+  let mat: any = null
+  root.traverse((o: any) => {
+    if (o.isMesh && o.material?.name === 'logos') mat = o.material
+  })
+  const src = mat?.map?.image
+  if (!mat || !src || mat.userData.stickersSwapped) return
+  mat.userData.stickersSwapped = true
+  const load = (url: string) =>
+    new Promise<HTMLImageElement>((res, rej) => {
+      const im = new Image()
+      im.onload = () => res(im)
+      im.onerror = rej
+      im.src = url
+    })
+  Promise.all(STICKER_SWAPS.map(([url]) => load(url))).then((imgs) => {
+    const W = src.width, H = src.height, k = W / 2048
+    const canvas = document.createElement('canvas')
+    canvas.width = W
+    canvas.height = H
+    const ctx = canvas.getContext('2d')!
+    ctx.drawImage(src, 0, 0)
+    STICKER_SWAPS.forEach(([, r], i) => {
+      const [x, y, w, h] = r.map((v) => v * k)
+      ctx.clearRect(x - 4 * k, y - 4 * k, w + 8 * k, h + 8 * k)
+      ctx.drawImage(imgs[i], x + (w - h) / 2, y, h, h)
+    })
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.flipY = mat.map.flipY
+    tex.colorSpace = mat.map.colorSpace
+    tex.wrapS = mat.map.wrapS
+    tex.wrapT = mat.map.wrapT
+    tex.anisotropy = mat.map.anisotropy
+    mat.map = tex
+    mat.needsUpdate = true
+  })
+}
+
 // 聚焦锚点（glb 内 focus-* 空对象），顺序对应履历节点；名单是唯一真源，见 data/focusPoints.ts
 const POINTS = FOCUS_POINTS as readonly string[]
 const M = POINTS.length // 时间轴节点数（= 履历条数），从名单推导，不写死
@@ -254,6 +300,7 @@ function Man2({
     }
     const man = clone.getObjectByName('man')
     if (man && !man.getObjectByName('arete-oro')) man.add(makeEarring())
+    swapLogoStickers(clone)
     const pts = POINTS.map((n) => pmap[n] || null)
     // 作品区锚点：优先 focus-works（旧 glb）；缺省（intro3d 统一命名不导）则复用末时间轴节点 focus-M。
     const works = focusNode || pts[pts.length - 1] || null
