@@ -61,7 +61,7 @@ function makeEarring() {
     new THREE.MeshStandardMaterial({ color: '#e0b24a', metalness: 1, roughness: 0.22 })
   )
   ring.name = 'arete-oro'
-  ring.position.set(0.302, 0.268, -0.02)
+  ring.position.set(0.296, 0.27, -0.005)
   ring.rotation.set(0, Math.PI / 2, 0.1)
   ring.castShadow = true
   return ring
