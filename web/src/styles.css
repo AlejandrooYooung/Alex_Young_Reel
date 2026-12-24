@@ -323,8 +323,8 @@ canvas {
 .about[lang='zh'] .about-body {
   font-family: 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-weight: 400;
-  font-size: clamp(8.8px, 0.92vw, 12.8px);
-  line-height: 1.7;
+  font-size: clamp(15px, 1.6vw, 22px);
+  line-height: 1.4;
   letter-spacing: 0.02em;
 }
 
