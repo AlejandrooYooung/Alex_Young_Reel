@@ -200,7 +200,7 @@ canvas {
 .hero-frame {
   position: absolute;
   inset: var(--m);
-  border: 1px solid rgba(184, 184, 184, 0.1);
+  border: 3px solid rgba(255, 255, 255, 0.45);
 }
 
 /* 四角定位标 “+” */
