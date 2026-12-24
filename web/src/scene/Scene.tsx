@@ -54,6 +54,19 @@ function applySkinTone(material: any) {
 }
 
 
+// Argolla de oro en la oreja izquierda (del personaje), pegada al nodo "man" del glb
+function makeEarring() {
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.022, 0.0042, 16, 48),
+    new THREE.MeshStandardMaterial({ color: '#e0b24a', metalness: 1, roughness: 0.22 })
+  )
+  ring.name = 'arete-oro'
+  ring.position.set(0.305, 0.262, 0.005)
+  ring.rotation.set(0, Math.PI / 2, 0.15)
+  ring.castShadow = true
+  return ring
+}
+
 // 聚焦锚点（glb 内 focus-* 空对象），顺序对应履历节点；名单是唯一真源，见 data/focusPoints.ts
 const POINTS = FOCUS_POINTS as readonly string[]
 const M = POINTS.length // 时间轴节点数（= 履历条数），从名单推导，不写死
@@ -239,6 +252,8 @@ function Man2({
     } else {
       eyes.forEach((e) => (e.sx = 0))
     }
+    const man = clone.getObjectByName('man')
+    if (man && !man.getObjectByName('arete-oro')) man.add(makeEarring())
     const pts = POINTS.map((n) => pmap[n] || null)
     // 作品区锚点：优先 focus-works（旧 glb）；缺省（intro3d 统一命名不导）则复用末时间轴节点 focus-M。
     const works = focusNode || pts[pts.length - 1] || null
