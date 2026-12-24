@@ -8,6 +8,52 @@ import { FOCUS_POINTS, FRAMES_PER_NODE } from '../data/focusPoints'
 
 useGLTF.preload(`${import.meta.env.BASE_URL}models/me.glb`)
 
+// Tono de piel más moreno (sin tocar me.glb): oscurece solo los píxeles de piel de la textura de la cara.
+// Mismo ajuste que la versión 2 de la vista previa: L×0.8 y un poco menos de saturación en Lab.
+const SKIN_GLSL = /* glsl */ `
+vec3 skSrgbToLin(vec3 c){ return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 skLinToSrgb(vec3 c){ c=max(c,0.0); return mix(c*12.92, 1.055*pow(c, vec3(1.0/2.4))-0.055, step(0.0031308, c)); }
+float skF(float t){ return t>0.008856 ? pow(t,1.0/3.0) : 7.787*t+16.0/116.0; }
+float skFi(float t){ float t3=t*t*t; return t3>0.008856 ? t3 : (t-16.0/116.0)/7.787; }
+vec3 skLinToLab(vec3 c){
+  vec3 x = mat3(0.4124,0.2126,0.0193, 0.3576,0.7152,0.1192, 0.1805,0.0722,0.9505)*c;
+  x /= vec3(0.95047,1.0,1.08883);
+  vec3 f = vec3(skF(x.x),skF(x.y),skF(x.z));
+  return vec3(116.0*f.y-16.0, 500.0*(f.x-f.y), 200.0*(f.y-f.z));
+}
+vec3 skLabToLin(vec3 l){
+  float fy=(l.x+16.0)/116.0, fx=fy+l.y/500.0, fz=fy-l.z/200.0;
+  vec3 x = vec3(skFi(fx),skFi(fy),skFi(fz))*vec3(0.95047,1.0,1.08883);
+  return mat3(3.2406,-0.9689,0.0557, -1.5372,1.8758,-0.2040, -0.4986,0.0415,1.0570)*x;
+}
+vec3 skTone(vec3 lin){
+  vec3 s = skLinToSrgb(lin);
+  float mx=max(s.r,max(s.g,s.b)), mn=min(s.r,min(s.g,s.b)), d=mx-mn;
+  float sat = mx>0.0 ? d/mx : 0.0;
+  float h=0.0;
+  if(d>1e-4){
+    if(mx==s.r) h=mod((s.g-s.b)/d,6.0); else if(mx==s.g) h=(s.b-s.r)/d+2.0; else h=(s.r-s.g)/d+4.0;
+    h*=60.0;
+  }
+  vec3 lab = skLinToLab(lin);
+  float chroma = length(lab.yz);
+  float m = max(1.0-smoothstep(42.0,46.0,h), smoothstep(338.0,342.0,h))
+          * smoothstep(0.18,0.21,sat) * smoothstep(0.41,0.45,mx) * smoothstep(18.0,22.0,chroma);
+  vec3 t = vec3(lab.x*0.8, lab.y*0.88, lab.z*0.92+2.0);
+  return mix(lin, max(skLabToLin(t),0.0), m);
+}
+`
+function applySkinTone(material: any) {
+  material.onBeforeCompile = (shader: any) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\n' + SKIN_GLSL)
+      .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = skTone(diffuseColor.rgb);')
+  }
+  material.customProgramCacheKey = () => 'skin-tone-v1'
+  material.needsUpdate = true
+}
+
+
 // 聚焦锚点（glb 内 focus-* 空对象），顺序对应履历节点；名单是唯一真源，见 data/focusPoints.ts
 const POINTS = FOCUS_POINTS as readonly string[]
 const M = POINTS.length // 时间轴节点数（= 履历条数），从名单推导，不写死
@@ -160,6 +206,8 @@ function Man2({
       if (o.isMesh) {
         o.castShadow = true
         o.receiveShadow = true
+        // Piel un poco más morena (cara/cuerpo)
+        if (o.material?.name === 'Material_0.002') applySkinTone(o.material)
       }
       if (o.isCamera) glbCam = o
       // 首页锚点：兼容旧名 focus-start 与 intro3d 统一命名 focus-0
