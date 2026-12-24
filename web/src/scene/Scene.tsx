@@ -9,7 +9,7 @@ import { FOCUS_POINTS, FRAMES_PER_NODE } from '../data/focusPoints'
 useGLTF.preload(`${import.meta.env.BASE_URL}models/me.glb`)
 
 // Tono de piel más moreno (sin tocar me.glb): oscurece solo los píxeles de piel de la textura de la cara.
-// Mismo ajuste que la versión 2 de la vista previa: L×0.8 y un poco menos de saturación en Lab.
+// Mismo ajuste que la versión 2 de la vista previa: L×0.9 y un poco menos de saturación en Lab.
 const SKIN_GLSL = /* glsl */ `
 vec3 skSrgbToLin(vec3 c){ return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), step(0.04045, c)); }
 vec3 skLinToSrgb(vec3 c){ c=max(c,0.0); return mix(c*12.92, 1.055*pow(c, vec3(1.0/2.4))-0.055, step(0.0031308, c)); }
@@ -39,7 +39,7 @@ vec3 skTone(vec3 lin){
   float chroma = length(lab.yz);
   float m = max(1.0-smoothstep(42.0,46.0,h), smoothstep(338.0,342.0,h))
           * smoothstep(0.18,0.21,sat) * smoothstep(0.41,0.45,mx) * smoothstep(18.0,22.0,chroma);
-  vec3 t = vec3(lab.x*0.8, lab.y*0.88, lab.z*0.92+2.0);
+  vec3 t = vec3(lab.x*0.9, lab.y*0.94, lab.z*0.96+1.0);
   return mix(lin, max(skLabToLin(t),0.0), m);
 }
 `
@@ -49,7 +49,7 @@ function applySkinTone(material: any) {
       .replace('#include <common>', '#include <common>\n' + SKIN_GLSL)
       .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = skTone(diffuseColor.rgb);')
   }
-  material.customProgramCacheKey = () => 'skin-tone-v1'
+  material.customProgramCacheKey = () => 'skin-tone-v2'
   material.needsUpdate = true
 }
 
